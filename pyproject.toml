@@ -1,0 +1,29 @@
+[project]
+name = "locus"
+description = "Fast math animations in Python, powered by Rust."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dynamic = ["version"]
+dependencies = []
+
+[project.scripts]
+locus = "locus.__main__:main"
+
+[dependency-groups]
+dev = [
+    "maturin>=1.16.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "rust-just>=1.59.0",
+    "ty>=1.4.0",
+]
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+module-name = "locus._locus"
+manifest-path = "crates/locus-py/Cargo.toml"
+python-source = "python"

@@ -1,0 +1,40 @@
+line-length = 100
+src = ["python", "tests"]
+
+[lint]
+select = [
+  "E",
+  "W",
+  "F",
+  "I",
+  "B",
+  "UP",
+  "SIM",
+  "C4",
+  "PIE",
+  "RET",
+  "N",
+  "PT",
+  "TC",
+  "PTH",
+  "D",
+  "ANN",
+  "ARG",
+  "T20",
+  "PERF",
+  "FURB",
+  "PLE",
+  "PLW",
+  "RUF",
+]
+ignore = ["E741", "ANN401"]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.per-file-ignores]
+"tests/**" = ["D", "ANN"]
+"*.pyi" = ["D"]
+
+[format]
+docstring-code-format = true
