@@ -10,8 +10,9 @@ name = "_locus"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { version = "0.30.1", features = ["abi3-py311", "experimental-inspect"] }
+pyo3.workspace = true
 locus-cli.workspace = true
+locus-core = { workspace = true, features = ["python"] }
 
 [lints]
 workspace = true

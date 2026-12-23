@@ -5,8 +5,10 @@ dev:
 
 check:
     cargo clippy --all-targets -- -D warnings
+    cargo clippy -p locus-core --all-targets -- -D warnings
     cargo fmt --check
     cargo test
+    cargo test -p locus-core
     uv run ruff check
     uv run ruff format --check
     uv run ty check

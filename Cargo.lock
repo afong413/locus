@@ -21,6 +21,19 @@ version = "0.1.0"
 [[package]]
 name = "locus-core"
 version = "0.1.0"
+dependencies = [
+ "locus-macros",
+ "pyo3",
+]
+
+[[package]]
+name = "locus-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+]
 
 [[package]]
 name = "locus-py"

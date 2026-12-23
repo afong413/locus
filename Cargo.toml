@@ -9,8 +9,10 @@ rust-version = "1.100"
 license = "MIT"
 
 [workspace.dependencies]
+pyo3 = { version = "0.30.1", features = ["abi3-py311", "experimental-inspect"] }
 locus-cli = { path = "crates/locus-cli" }
 locus-core = { path = "crates/locus-core" }
+locus-macros = { path = "crates/locus-macros" }
 
 [workspace.lints.rust]
 unreachable_pub = "warn"
