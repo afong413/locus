@@ -20,4 +20,7 @@ mod _locus {
     fn cli(argv: Vec<String>) -> i32 {
         locus_cli::run(&argv)
     }
+
+    #[pymodule_export]
+    use locus_core::timeline::{Easing, Tween};
 }
