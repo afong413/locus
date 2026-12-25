@@ -4,7 +4,7 @@ from locus._locus import Easing, Tween
 
 
 def test_args():
-    Tween(0.0, 1.0, start=0.0, duration=1.0, easing=Easing.Linear)
+    Tween(0.0, 1.0, duration=1.0, easing=Easing.Linear)
     with pytest.raises(TypeError):
         Tween(from_=0.0, to=1.0)  # ty: ignore[positional-only-parameter-as-kwarg]
     with pytest.raises(TypeError):
@@ -13,7 +13,6 @@ def test_args():
 
 def test_defaults():
     tween = Tween(0.0, 1.0)
-    assert tween.start == 0.0
     assert tween.duration == 1.0
     assert tween.easing == Easing.Linear
 

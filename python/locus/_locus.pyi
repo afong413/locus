@@ -2,7 +2,7 @@ from typing import Final, SupportsFloat, SupportsIndex, final
 
 from _typeshed import SupportsGetItem
 
-__all__ = ["Easing", "Tween", "cli", "version"]
+__all__ = ["Easing", "Timeline", "Tween", "cli", "version"]
 
 @final
 class Easing:
@@ -32,10 +32,35 @@ class Easing:
     def __repr__(self, /) -> str: ...
 
 @final
+class Timeline:
+    """
+    Tweens laid out in time.
+    """
+    def __new__(cls, /) -> Timeline:
+        """
+        An empty timeline.
+        """
+    def add_at(self, /, start: SupportsFloat | SupportsIndex, tween: Tween) -> None:
+        """
+        Add `tween` to the timeline starting at time `start`.
+        """
+    def end(self, /) -> float:
+        """
+        When the last tween finishes, in seconds.
+        """
+    def then(self, /, tween: Tween) -> None:
+        """
+        Add `tween` to the end of the timeline.
+        """
+    def values_at(self, /, t: SupportsFloat | SupportsIndex) -> list[float]:
+        """
+        The value of every tween at time `t`, in the order they were added.
+        """
+
+@final
 class Tween:
     """
-    A value that moves from `from` to `to` over `duration` seconds, starting
-    at time `start`.
+    A value that moves from `from` to `to` over `duration` seconds.
     """
     def __eq__(self, value: object, /) -> bool: ...
     def __ne__(self, value: object, /) -> bool: ...
@@ -45,7 +70,6 @@ class Tween:
         to: SupportsFloat | SupportsIndex,
         /,
         *,
-        start: SupportsFloat | SupportsIndex = 0.0,
         duration: SupportsFloat | SupportsIndex = 1.0,
         easing: Easing = ...,
     ) -> Tween: ...
@@ -65,18 +89,13 @@ class Tween:
         Initial value.
         """
     @property
-    def start(self, /) -> float:
-        """
-        Starting time, in seconds.
-        """
-    @property
     def to(self, /) -> float:
         """
         Final value.
         """
     def value_at(self, /, t: SupportsFloat | SupportsIndex) -> float:
         """
-        The tween's value at time `t` seconds.
+        The tween's value after `t` seconds.
         """
 
 def cli(argv: SupportsGetItem[int, str]) -> int:

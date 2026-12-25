@@ -22,5 +22,5 @@ mod _locus {
     }
 
     #[pymodule_export]
-    use locus_core::timeline::{Easing, Tween};
+    use locus_core::timeline::{Easing, Timeline, Tween};
 }
