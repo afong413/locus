@@ -7,6 +7,6 @@
 pub(crate) use locus_macros::{pyclass, pyfunction, pymethods, pymodule};
 
 #[cfg(feature = "python")]
-pub(crate) use pyo3::{exceptions::PyValueError, prelude::*};
+pub(crate) use pyo3::{exceptions::*, prelude::*};
 
 pub(crate) use locus_macros::python_only;
