@@ -3,7 +3,7 @@ dev:
     uv run ruff format python/locus/_locus.pyi
     uv run ruff check --fix python/locus/_locus.pyi
 
-check:
+check: dev
     cargo clippy --all-targets -- -D warnings
     cargo clippy -p locus-core --all-targets -- -D warnings
     cargo fmt --check
