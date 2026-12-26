@@ -1,5 +1,6 @@
 dev:
     uv run maturin develop --uv --generate-stubs
+    uv run scripts/merge_stubs.py python/locus/_locus stubs/locus/_locus locus
     uv run ruff format python/locus/_locus
     uv run ruff check --fix python/locus/_locus
 

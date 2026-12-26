@@ -34,6 +34,7 @@ convention = "google"
 
 [lint.per-file-ignores]
 "tests/**" = ["D", "ANN"]
+"scripts/**" = ["D", "ANN"]
 "*.pyi" = ["D"]
 
 [format]
