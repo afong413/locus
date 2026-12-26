@@ -1,6 +1,6 @@
 import pytest
 
-from locus._locus import Timeline, Tween
+from locus._locus.timeline import Timeline, Tween
 
 
 def test_empty_timeline():

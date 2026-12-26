@@ -5,9 +5,38 @@
 
 use pyo3::prelude::*;
 
+/// Recursively add submodules and point every item at its import path.
+fn register_submodules(
+    module: &Bound<'_, PyModule>,
+    sys_modules: &Bound<'_, PyAny>,
+) -> PyResult<()> {
+    for (_, value) in module.dict() {
+        let Ok(submodule) = value.cast::<PyModule>() else {
+            continue;
+        };
+
+        let name: String = submodule.name()?.extract()?;
+        if !name.starts_with("_locus.") {
+            continue;
+        }
+        let path = format!("locus.{name}");
+        submodule.setattr("__name__", &path)?;
+        sys_modules.set_item(&path, submodule)?;
+        register_submodules(submodule, sys_modules)?;
+    }
+    Ok(())
+}
+
 #[pymodule]
 mod _locus {
-    use super::pyfunction;
+    use crate::register_submodules;
+    use pyo3::prelude::*;
+
+    #[pymodule]
+    mod timeline {
+        #[pymodule_export]
+        use locus_core::timeline::{Easing, Timeline, Tween};
+    }
 
     /// Return the version of the compiled Locus core.
     #[pyfunction]
@@ -21,6 +50,11 @@ mod _locus {
         locus_cli::run(&argv)
     }
 
-    #[pymodule_export]
-    use locus_core::timeline::{Easing, Timeline, Tween};
+    /// Register submodules so `from locus._locus.timeline import ...` works.
+    #[pymodule_init]
+    fn init(py: Python<'_>) -> PyResult<()> {
+        let sys_modules = py.import("sys")?.getattr("modules")?;
+        let m = sys_modules.get_item("locus._locus")?;
+        register_submodules(m.cast()?, &sys_modules)
+    }
 }

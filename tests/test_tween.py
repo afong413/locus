@@ -1,6 +1,6 @@
 import pytest
 
-from locus._locus import Easing, Tween
+from locus._locus.timeline import Easing, Tween
 
 
 def test_args():

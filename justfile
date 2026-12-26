@@ -1,7 +1,7 @@
 dev:
     uv run maturin develop --uv --generate-stubs
-    uv run ruff format python/locus/_locus.pyi
-    uv run ruff check --fix python/locus/_locus.pyi
+    uv run ruff format python/locus/_locus
+    uv run ruff check --fix python/locus/_locus
 
 check: dev
     cargo clippy --all-targets -- -D warnings

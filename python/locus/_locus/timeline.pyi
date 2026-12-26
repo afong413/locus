@@ -1,8 +1,6 @@
 from typing import Final, SupportsFloat, SupportsIndex, final
 
-from _typeshed import SupportsGetItem
-
-__all__ = ["Easing", "Timeline", "Tween", "cli", "version"]
+__all__ = ["Easing", "Timeline", "Tween"]
 
 @final
 class Easing:
@@ -97,13 +95,3 @@ class Tween:
         """
         The tween's value after `t` seconds.
         """
-
-def cli(argv: SupportsGetItem[int, str]) -> int:
-    """
-    Run the Locus command-line interface.
-    """
-
-def version() -> str:
-    """
-    Return the version of the compiled Locus core.
-    """
