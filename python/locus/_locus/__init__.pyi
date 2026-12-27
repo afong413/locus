@@ -1,8 +1,9 @@
 from _typeshed import SupportsGetItem
 
+from . import geometry as geometry
 from . import timeline as timeline
 
-__all__ = ["cli", "timeline", "version"]
+__all__ = ["cli", "geometry", "timeline", "version"]
 
 def cli(argv: SupportsGetItem[int, str]) -> int:
     """

@@ -1,4 +1,8 @@
-from typing import Final, SupportsFloat, SupportsIndex, final
+from typing import Final, Generic, SupportsFloat, SupportsIndex, TypeVar, final
+
+from .geometry import Point
+
+_T = TypeVar("_T", float, Point)
 
 __all__ = ["Easing", "Timeline", "Tween"]
 
@@ -50,27 +54,37 @@ class Timeline:
         """
         Add `tween` to the end of the timeline.
         """
-    def values_at(self, /, t: SupportsFloat | SupportsIndex) -> list[float]:
+    def values_at(self, /, t: SupportsFloat | SupportsIndex) -> list[float | Point]:
         """
         The value of every tween at time `t`, in the order they were added.
         """
 
 @final
-class Tween:
+class Tween(Generic[_T]):
     """
-    A value that moves from `from` to `to` over `duration` seconds.
+    A value that moves from `from_` to `to` over `duration` seconds.
     """
-    def __eq__(self, value: object, /) -> bool: ...
-    def __ne__(self, value: object, /) -> bool: ...
     def __new__(
         cls,
-        from_: SupportsFloat | SupportsIndex,
-        to: SupportsFloat | SupportsIndex,
+        from_: _T,
+        to: _T,
         /,
         *,
         duration: SupportsFloat | SupportsIndex = 1.0,
         easing: Easing = ...,
-    ) -> Tween: ...
+    ) -> Tween[_T]: ...
+    def __eq__(self, value: object, /) -> bool: ...
+    def __ne__(self, value: object, /) -> bool: ...
+    @property
+    def from_(self, /) -> _T:
+        """
+        Initial value.
+        """
+    @property
+    def to(self, /) -> _T:
+        """
+        Final value.
+        """
     @property
     def duration(self, /) -> float:
         """
@@ -81,17 +95,7 @@ class Tween:
         """
         Easing method.
         """
-    @property
-    def from_(self, /) -> float:
-        """
-        Initial value.
-        """
-    @property
-    def to(self, /) -> float:
-        """
-        Final value.
-        """
-    def value_at(self, /, t: SupportsFloat | SupportsIndex) -> float:
+    def value_at(self, /, t: SupportsFloat | SupportsIndex) -> _T:
         """
         The tween's value after `t` seconds.
         """

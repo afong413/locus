@@ -35,7 +35,13 @@ mod _locus {
     #[pymodule]
     mod timeline {
         #[pymodule_export]
-        use locus_core::timeline::{Easing, Timeline, Tween};
+        use locus_core::timeline::{Easing, PyTween, Timeline};
+    }
+
+    #[pymodule]
+    mod geometry {
+        #[pymodule_export]
+        use locus_core::geometry::Point;
     }
 
     /// Return the version of the compiled Locus core.

@@ -1,5 +1,6 @@
 import pytest
 
+from locus._locus.geometry import Point
 from locus._locus.timeline import Easing, Tween
 
 
@@ -40,3 +41,18 @@ def test_easings(easing, expected):
     assert tween.value_at(0.0) == pytest.approx(expected[0])
     assert tween.value_at(0.5) == pytest.approx(expected[1])
     assert tween.value_at(1.0) == pytest.approx(expected[2])
+
+
+def test_point_tween():
+    a = Point(5.0, 3.0)
+    b = Point(10.0, 7.0)
+    m = Point(7.5, 5.0)
+    tween = Tween(a, b)
+    assert tween.value_at(0.0) == pytest.approx(a)
+    assert tween.value_at(0.5) == pytest.approx(m)
+    assert tween.value_at(1.0) == pytest.approx(b)
+
+
+def test_tween_with_different_value_types_fails():
+    with pytest.raises(TypeError):
+        Tween(Point(0.0, 0.0), 0.0)  # ty: ignore[invalid-argument-type]
